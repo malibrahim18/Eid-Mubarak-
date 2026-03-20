@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Eid Mubarak 🌙</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    background: black;
+    color: white;
+}
+
+/* Fireworks Canvas */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+/* Card Styling */
+.card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 600px;
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.4);
+}
+
+h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+.signature {
+    margin-top: 25px;
+    font-size: 18px;
+    opacity: 0.9;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="card">
+    <h1 id="title"></h1>
+    <p id="message"></p>
+    <div class="signature" id="name"></div>
+</div>
+
+<audio autoplay loop>
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b7d33.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// TEXT
+const titleText = "Eid Mubarak 🌙";
+const messageText = "Eid Mubarak to you and your family. May this occasion bring joy, peace, and endless blessings into your life.";
+const nameText = "— Engr. Malik Muhammad Ibrahim";
+
+// Typing Effect
+let i = 0, j = 0, k = 0;
+
+function typeTitle() {
+    if (i < titleText.length) {
+        document.getElementById("title").innerHTML += titleText.charAt(i);
+        i++;
+        setTimeout(typeTitle, 80);
+    } else {
+        setTimeout(typeMessage, 500);
+    }
+}
+
+function typeMessage() {
+    if (j < messageText.length) {
+        document.getElementById("message").innerHTML += messageText.charAt(j);
+        j++;
+        setTimeout(typeMessage, 40);
+    } else {
+        setTimeout(typeName, 500);
+    }
+}
+
+function typeName() {
+    if (k < nameText.length) {
+        document.getElementById("name").innerHTML += nameText.charAt(k);
+        k++;
+        setTimeout(typeName, 60);
+    }
+}
+
+typeTitle();
+
+
+// FIREWORKS ANIMATION
+const canvas = document.getElementById('fireworks');
+const ctx = canvas.getContext('2d');
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function createFirework() {
+    let x = Math.random() * canvas.width;
+    let y = Math.random() * canvas.height / 2;
+
+    for (let i = 0; i < 50; i++) {
+        particles.push({
+            x: x,
+            y: y,
+            angle: Math.random() * 2 * Math.PI,
+            speed: Math.random() * 5 + 2,
+            radius: 2
+        });
+    }
+}
+
+function updateFireworks() {
+    ctx.fillStyle = "rgba(0,0,0,0.2)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((p, index) => {
+        p.x += Math.cos(p.angle) * p.speed;
+        p.y += Math.sin(p.angle) * p.speed;
+        p.radius *= 0.96;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = "gold";
+        ctx.fill();
+
+        if (p.radius < 0.5) {
+            particles.splice(index, 1);
+        }
+    });
+
+    requestAnimationFrame(updateFireworks);
+}
+
+setInterval(createFirework, 1200);
+updateFireworks();
+</script>
+
+</body>
+</html>
